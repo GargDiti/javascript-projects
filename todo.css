@@ -1,0 +1,103 @@
+:root {
+    --primary: #4a90e2;
+    --danger: #ff4d4d;
+    --bg: #f8fafe;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    height: 8px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 15px 0 5px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+#progress-text { font-size: 0.85rem; color: #777; }
+
+/* Input Styles */
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    outline: none;
+}
+
+button#addBtn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Task List */
+ul { list-style: none; padding: 0; }
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 15px;
+}
+
+.task-text { font-weight: 500; color: #333; }
+
+.task-date {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* Logic Classes */
+.overdue .task-date { color: var(--danger); font-weight: bold; }
+.completed .task-text { text-decoration: line-through; opacity: 0.5; }
+
+.delete-btn {
+    margin-left: auto;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.delete-btn:hover { color: var(--danger); }
