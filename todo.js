@@ -7,26 +7,15 @@ const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
 const progressFill = document.getElementById("progress-fill");
 const progressText = document.getElementById("progress-text");
-
-
-/* ========= TASK ARRAY ========= */
-// let → value can change (we add/delete tasks)
-
 let tasks = JSON.parse(localStorage.getItem("todo_list"));
-
 if (tasks === null) {
     tasks = [];
 }
-
-
-/* ========= UPDATE UI ========= */
 function updateUI() {
 
     taskList.innerHTML = "";
 
     const now = new Date();
-
-    // Simple for loop using i
     for (let i = 0; i < tasks.length; i++) {
 
         const task = tasks[i];
@@ -73,9 +62,6 @@ function updateUI() {
 
     saveAndProgress();
 }
-
-
-/* ========= ADD TASK ========= */
 addBtn.onclick = function () {
 
     if (taskInput.value !== "") {
@@ -93,24 +79,15 @@ addBtn.onclick = function () {
 
         updateUI();
     }
-};
-
-
-/* ========= TOGGLE TASK ========= */
+}
 function toggleTask(i) {
     tasks[i].completed = !tasks[i].completed;
     updateUI();
 }
-
-
-/* ========= DELETE TASK ========= */
 function deleteTask(i) {
     tasks.splice(i, 1);
     updateUI();
 }
-
-
-/* ========= SAVE + PROGRESS ========= */
 function saveAndProgress() {
 
     localStorage.setItem("todo_list", JSON.stringify(tasks));
@@ -133,9 +110,6 @@ function saveAndProgress() {
     progressFill.style.width = percent + "%";
     progressText.innerText = percent + "% completed";
 }
-
-
-/* ========= INITIAL LOAD ========= */
 document.getElementById("date-display").innerText =
     new Date().toDateString();
 
